@@ -52,7 +52,7 @@ class _ConversationsPageState extends State<ConversationsPage> {
           onPressed: () => Navigator.of(context).pop(),
         ),
         title: const Text(
-          'Call History',
+          '通話紀錄',
           style: TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.w700,
@@ -75,7 +75,7 @@ class _ConversationsPageState extends State<ConversationsPage> {
               const Icon(Icons.cloud_off_rounded,
                   size: 48, color: Colors.black26),
               const SizedBox(height: 16),
-              Text('Load Failed',
+              Text('載入失敗',
                   style: const TextStyle(
                       fontSize: 17,
                       fontWeight: FontWeight.w600,
@@ -86,7 +86,7 @@ class _ConversationsPageState extends State<ConversationsPage> {
                     setState(() => _error = null);
                     _load();
                   },
-                  child: const Text('Retry')),
+                  child: const Text('重試')),
             ],
           ),
         ),
@@ -102,7 +102,7 @@ class _ConversationsPageState extends State<ConversationsPage> {
           children: [
             Icon(Icons.call_outlined, size: 52, color: Colors.black26),
             SizedBox(height: 16),
-            Text('No call history yet',
+            Text('尚無通話紀錄',
                 style: TextStyle(fontSize: 16, color: Colors.black45)),
           ],
         ),
@@ -138,7 +138,7 @@ class _ConversationTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final phone = conversation.metadata?.callerPhoneNumber ?? 'Unknown';
+    final phone = conversation.metadata?.callerPhoneNumber ?? '未知';
     final name = conversation.metadata?.callerName;
     final local = conversation.createdAt.toLocal();
     final dt =
@@ -251,7 +251,7 @@ class _ConversationDetailPageState extends State<ConversationDetailPage> {
   @override
   Widget build(BuildContext context) {
     final phone =
-        widget.conversation.metadata?.callerPhoneNumber ?? 'Unknown Number';
+        widget.conversation.metadata?.callerPhoneNumber ?? '未知號碼';
     final name = widget.conversation.metadata?.callerName;
     return Scaffold(
       appBar: AppBar(title: Text(name ?? phone)),
@@ -261,13 +261,13 @@ class _ConversationDetailPageState extends State<ConversationDetailPage> {
 
   Widget _buildBody() {
     if (_error != null) {
-      return Center(child: Text('Load failed: $_error'));
+      return Center(child: Text('載入失敗：$_error'));
     }
     if (_messages == null) {
       return const Center(child: CircularProgressIndicator());
     }
     if (_messages!.isEmpty) {
-      return const Center(child: Text('No transcript for this call'));
+      return const Center(child: Text('此通話沒有逐字稿'));
     }
     return ListView.builder(
       padding: const EdgeInsets.all(16),
@@ -332,11 +332,11 @@ class _ConversationSummaryPageState extends State<_ConversationSummaryPage> {
   @override
   Widget build(BuildContext context) {
     final meta = widget.conversation.metadata;
-    final display = meta?.callerName ?? meta?.callerPhoneNumber ?? 'Unknown Number';
+    final display = meta?.callerName ?? meta?.callerPhoneNumber ?? '未知號碼';
     final number = meta?.callerPhoneNumber ?? '--';
 
     return CallSummaryPage(
-      pageTitle: 'Call Summary',
+      pageTitle: '通話摘要',
       callerDisplay: display,
       callerNumber: number,
       durationSecs: _durationSecs,
@@ -381,7 +381,7 @@ class _MessageBubble extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              isUser ? 'Caller' : 'AI',
+              isUser ? '來電者' : 'AI',
               style: TextStyle(
                   fontSize: 11,
                   color: Colors.grey.shade600,

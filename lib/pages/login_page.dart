@@ -46,7 +46,7 @@ class _LoginPageState extends State<LoginPage> {
 
     return Scaffold(
       appBar: AppBar(backgroundColor: backgroundColor,
-      title: const Text('Login')),
+      title: const Text('登入')),
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 420),
@@ -59,16 +59,16 @@ class _LoginPageState extends State<LoginPage> {
                 children: [
                   TextFormField(
                     controller: _u,
-                    decoration: const InputDecoration(labelText: 'Email'),
+                    decoration: const InputDecoration(labelText: '電子郵件'),
                     keyboardType: TextInputType.emailAddress,
-                    validator: (v) => (v == null || v.trim().isEmpty) ? 'Enter your email' : null,
+                    validator: (v) => (v == null || v.trim().isEmpty) ? '請輸入電子郵件' : null,
                   ),
                   const SizedBox(height: 12),
                   TextFormField(
                     controller: _p,
                     obscureText: true,
-                    decoration: const InputDecoration(labelText: 'Password'),
-                    validator: (v) => (v == null || v.isEmpty) ? 'Enter your password' : null,
+                    decoration: const InputDecoration(labelText: '密碼'),
+                    validator: (v) => (v == null || v.isEmpty) ? '請輸入密碼' : null,
                   ),
                   const SizedBox(height: 16),
                   if (_error != null)
@@ -78,7 +78,7 @@ class _LoginPageState extends State<LoginPage> {
                     width: double.infinity,
                     child: ElevatedButton(
                       onPressed: loading ? null : _submit,
-                      child: Text(loading ? 'Waiting Login…' : 'Login'),
+                      child: Text(loading ? '登入中…' : '登入'),
                     ),
                   ),
                 ],

@@ -46,7 +46,7 @@ class LineService {
 
     if (url is! String || url.isEmpty) {
       throw Exception(
-        'Backend did not return LINE authorization URL.',
+        '後端未回傳 LINE 授權網址。',
       );
     }
 

@@ -20,17 +20,17 @@ Color _riskBg(int score) {
 }
 
 String _riskLabel(int score) {
-  if (score < 40) return 'Safe';
-  if (score < 60) return 'Caution';
-  if (score < 80) return 'Warning';
-  return 'Danger';
+  if (score < 40) return '安全';
+  if (score < 60) return '注意';
+  if (score < 80) return '警告';
+  return '危險';
 }
 
 String _riskDescription(int score) {
-  if (score < 40) return 'No fraud detected. Stay vigilant.';
-  if (score < 60) return 'Some suspicious signs detected. Avoid sharing personal information.';
-  if (score < 80) return 'Significant fraud indicators detected. We recommend ending the call.';
-  return 'Highly suspected fraud. Do not share personal information or transfer money.';
+  if (score < 40) return '未偵測到詐騙，請保持警覺。';
+  if (score < 60) return '偵測到一些可疑跡象，請避免提供個人資料。';
+  if (score < 80) return '偵測到明顯的詐騙跡象，建議結束通話。';
+  return '高度疑似詐騙，請勿提供個人資料或轉帳。';
 }
 
 Color _chartColor(int score) {
@@ -65,7 +65,7 @@ class CallSummaryPage extends StatelessWidget {
     required this.transcript,
     required this.wasIncoming,
     required this.userAnswered,
-    this.pageTitle = 'Call Ended',
+    this.pageTitle = '通話結束',
     this.onViewTranscript,
     this.scamThreshold,
   });
@@ -134,7 +134,7 @@ class CallSummaryPage extends StatelessWidget {
                 icon: const Icon(Icons.chat_bubble_outline_rounded,
                     size: 20, color: Colors.black54),
                 label: const Text(
-                  'View Transcript',
+                  '查看逐字稿',
                   style: TextStyle(fontSize: 16, color: Colors.black54),
                 ),
               ),
@@ -150,7 +150,7 @@ class CallSummaryPage extends StatelessWidget {
                 side: const BorderSide(color: Colors.black26),
               ),
               child: const Text(
-                'Back to Home',
+                '返回首頁',
                 style: TextStyle(fontSize: 17, color: Colors.black54),
               ),
             ),
@@ -210,7 +210,7 @@ class CallSummaryPage extends StatelessWidget {
                   runSpacing: 6,
                   children: [
                     _Tag(
-                      label: wasIncoming ? 'Incoming' : 'Outgoing',
+                      label: wasIncoming ? '來電' : '撥出',
                       color: tagColor,
                       bg: tagBg,
                     ),
@@ -222,7 +222,7 @@ class CallSummaryPage extends StatelessWidget {
                       ),
                     if (wasIncoming)
                       _Tag(
-                        label: userAnswered ? 'Answered by User' : 'Answered by AI',
+                        label: userAnswered ? '由使用者接聽' : '由 AI 接聽',
                         color: Colors.black54,
                         bg: const Color(0xFFF0F0F0),
                       ),
@@ -257,7 +257,7 @@ class CallSummaryPage extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Text(
-                    'Risk Analysis',
+                    '風險分析',
                     style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w700,
@@ -265,7 +265,7 @@ class CallSummaryPage extends StatelessWidget {
                   ),
                   const SizedBox(height: 6),
                   const Text(
-                    'Start Edge service to get risk scores and trend chart.',
+                    '請啟動 Edge 服務以取得風險分數與趨勢圖。',
                     style: TextStyle(fontSize: 13, color: Colors.black38),
                   ),
                   const SizedBox(height: 10),
@@ -338,7 +338,7 @@ class CallSummaryPage extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Text(
-                'Peak\nRisk Score',
+                '最高\n風險分數',
                 style: TextStyle(
                   fontSize: 14,
                   color: fg.withValues(alpha: 0.75),
@@ -390,7 +390,7 @@ class CallSummaryPage extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
-            'Risk Score Trend',
+            '風險分數趨勢',
             style: TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.w600,
@@ -399,7 +399,7 @@ class CallSummaryPage extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           const Text(
-            'Risk changes during the call',
+            '通話期間的風險變化',
             style: TextStyle(fontSize: 12, color: Colors.black38),
           ),
           const SizedBox(height: 14),
@@ -432,7 +432,7 @@ class CallSummaryPage extends StatelessWidget {
               Icon(Icons.flag_rounded, color: Color(0xFFE53935), size: 20),
               SizedBox(width: 8),
               Text(
-                'Suspicious phrases flagged by AI',
+                'AI 標記的可疑用語',
                 style: TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w600,
@@ -461,7 +461,7 @@ class CallSummaryPage extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
-            'Recommended Actions',
+            '建議行動',
             style: TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.w600,
@@ -482,7 +482,7 @@ class CallSummaryPage extends StatelessWidget {
               onPressed: () => _showBlockDialog(context),
               icon: const Icon(Icons.block_rounded, size: 22),
               label: const Text(
-                'Block This Number',
+                '封鎖此號碼',
                 style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
               ),
             ),
@@ -502,7 +502,7 @@ class CallSummaryPage extends StatelessWidget {
                 onPressed: () => _showReportDialog(context),
                 icon: const Icon(Icons.report_rounded, size: 22),
                 label: const Text(
-                  'Report Fraud Call',
+                  '回報詐騙來電',
                   style:
                       TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
                 ),
@@ -519,14 +519,14 @@ class CallSummaryPage extends StatelessWidget {
       context: context,
       builder: (_) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: const Text('Block This Number',
+        title: const Text('封鎖此號碼',
             style: TextStyle(fontWeight: FontWeight.w700)),
-        content: Text('Blocking $callerNumber will automatically filter future calls from this number.'),
+        content: Text('封鎖 $callerNumber 後，系統將自動過濾此號碼的來電。'),
         actionsAlignment: MainAxisAlignment.center,
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel', style: TextStyle(color: Colors.black45)),
+            child: const Text('取消', style: TextStyle(color: Colors.black45)),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
@@ -541,14 +541,14 @@ class CallSummaryPage extends StatelessWidget {
               Navigator.pop(context);
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
-                  content: Text('$callerNumber blocked (demo mode)'),
+                  content: Text('$callerNumber 已封鎖（展示模式）'),
                   behavior: SnackBarBehavior.floating,
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10)),
                 ),
               );
             },
-            child: const Text('Confirm Block',
+            child: const Text('確認封鎖',
                 style:
                     TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
           ),
@@ -562,15 +562,15 @@ class CallSummaryPage extends StatelessWidget {
       context: context,
       builder: (_) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: const Text('Report Fraud Call',
+        title: const Text('回報詐騙來電',
             style: TextStyle(fontWeight: FontWeight.w700)),
         content: const Text(
-            'Your report helps protect others. Thank you.\n\n(This feature is currently in demo mode)'),
+            '您的回報可協助保護他人，謝謝您。\n\n（此功能目前為展示模式）'),
         actionsAlignment: MainAxisAlignment.center,
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel', style: TextStyle(color: Colors.black45)),
+            child: const Text('取消', style: TextStyle(color: Colors.black45)),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
@@ -585,14 +585,14 @@ class CallSummaryPage extends StatelessWidget {
               Navigator.pop(context);
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
-                  content: const Text('Report submitted (demo mode)'),
+                  content: const Text('回報已送出（展示模式）'),
                   behavior: SnackBarBehavior.floating,
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10)),
                 ),
               );
             },
-            child: const Text('Submit Report',
+            child: const Text('送出回報',
                 style:
                     TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
           ),
@@ -735,7 +735,7 @@ class _ScoreChartPainter extends CustomPainter {
 
       final tp = TextPainter(
         text: TextSpan(
-          text: 'Threshold ${thresholdScore.round()}',
+          text: '門檻 ${thresholdScore.round()}',
           style: const TextStyle(
             fontSize: 10,
             color: Color(0xFFE53935),

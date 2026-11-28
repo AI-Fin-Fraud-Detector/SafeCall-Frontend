@@ -52,7 +52,7 @@ class _FoodRecognitionPageState extends State<FoodRecognitionPage> {
         _error = null;
       });
     } catch (e) {
-      setState(() => _error = 'Image selection failed: $e');
+      setState(() => _error = '選擇圖片失敗：$e');
     }
   }
 
@@ -74,7 +74,7 @@ class _FoodRecognitionPageState extends State<FoodRecognitionPage> {
         ),
       );
     } catch (e) {
-      setState(() => _error = 'Recognition failed: $e');
+      setState(() => _error = '辨識失敗：$e');
     } finally {
       if (mounted) setState(() => _loading = false);
     }
@@ -128,7 +128,7 @@ class _FoodRecognitionPageState extends State<FoodRecognitionPage> {
           border: Border.all(color: Colors.white),
         ),
         child: Text(
-          'No image selected',
+          '尚未選擇圖片',
           style: GoogleFonts.itim(fontSize: 16, color: textColor),
         ),
       );
@@ -156,7 +156,7 @@ class _FoodRecognitionPageState extends State<FoodRecognitionPage> {
         backgroundColor: backgroundColor,
         leading: BackButton(onPressed: () => Navigator.pop(context)),
         title: Text(
-          'Food Recognition',
+          '食物辨識',
           style: GoogleFonts.itim(fontSize: 24, color: textColor),
         ),
       ),
@@ -189,7 +189,7 @@ class _FoodRecognitionPageState extends State<FoodRecognitionPage> {
                         ),
                       )
                     : Text(
-                        'Start Identify',
+                        '開始辨識',
                         style:
                             GoogleFonts.itim(fontSize: 16, color: textColor),
                       ),
@@ -212,15 +212,15 @@ class _FoodRecognitionPageState extends State<FoodRecognitionPage> {
               children: [
                 _actionTile(
                   icon: Icons.photo_camera,
-                  title: 'Camera',
-                  subtitle: 'Take a photo',
+                  title: '相機',
+                  subtitle: '拍照',
                   onTap: _loading ? null : _openInAppCamera,
                 ),
                 const SizedBox(width: 12),
                 _actionTile(
                   icon: Icons.photo_library,
-                  title: 'Upload Photo',
-                  subtitle: 'Select from album',
+                  title: '上傳照片',
+                  subtitle: '從相簿選擇',
                   onTap: _loading ? null : () => _pick(ImageSource.gallery),
                 ),
               ],

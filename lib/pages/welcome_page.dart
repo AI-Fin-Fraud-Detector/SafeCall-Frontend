@@ -117,7 +117,7 @@ class _WelcomePageState extends State<WelcomePage> {
             ),
             const SizedBox(height: 24),
             Text(
-              'Welcome',
+              '歡迎',
               style: GoogleFonts.mogra(
                 fontSize: 30,
                 fontWeight: FontWeight.w700,
@@ -136,7 +136,7 @@ class _WelcomePageState extends State<WelcomePage> {
               },
               style: ElevatedButton.styleFrom(backgroundColor: buttonColor),
               child: Text(
-                'Start',
+                '開始',
                 style: GoogleFonts.mogra(fontSize: 18, color: backgroundColor),
               ),
             ),
@@ -161,7 +161,7 @@ class _WelcomePageState extends State<WelcomePage> {
                               color: Colors.grey.shade500),
                           const SizedBox(width: 6),
                           Text(
-                            'Dev Preview',
+                            '開發預覽',
                             style: TextStyle(
                                 fontSize: 12,
                                 color: Colors.grey.shade500,
@@ -172,7 +172,7 @@ class _WelcomePageState extends State<WelcomePage> {
                     ),
                     _DevButton(
                       icon: Icons.call_received_rounded,
-                      label: 'Incoming Call Detection',
+                      label: '來電偵測',
                       onTap: () => Navigator.push(
                         context,
                         MaterialPageRoute(
@@ -185,7 +185,7 @@ class _WelcomePageState extends State<WelcomePage> {
                         color: Colors.black.withValues(alpha: 0.08)),
                     _DevButton(
                       icon: Icons.contacts_rounded,
-                      label: 'Contacts (Outgoing)',
+                      label: '聯絡人（撥出）',
                       onTap: () => Navigator.push(
                         context,
                         MaterialPageRoute(

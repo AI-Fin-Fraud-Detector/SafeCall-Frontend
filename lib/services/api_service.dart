@@ -190,6 +190,23 @@ class ApiService {
   }
 
   /// FCM token 註冊：登入後呼叫，讓後端可以發推播
+  /// zh-TW / en language mode stored on the server (users.language_mode).
+  Future<String> getLanguageMode() async {
+    final resp = await _dio.get('/api/auth/language');
+    if (resp.statusCode != 200) {
+      throw Exception('Failed to load language mode (${resp.statusCode})');
+    }
+    return (resp.data as Map)['language_mode'] as String? ?? 'en';
+  }
+
+  Future<String> setLanguageMode(String mode) async {
+    final resp = await _dio.put('/api/auth/language', data: {'language_mode': mode});
+    if (resp.statusCode != 200) {
+      throw Exception('Failed to set language mode (${resp.statusCode})');
+    }
+    return (resp.data as Map)['language_mode'] as String? ?? mode;
+  }
+
   Future<void> registerFcmToken(String fcmToken) async {
     DebugLogger.I.log('subscribe/kebbi → token=${fcmToken.substring(0, 20)}...');
     try {
@@ -228,7 +245,7 @@ class ApiService {
 
     // Backend signals explicit failure
     if (map.containsKey('error')) {
-      throw Exception('Food recognition unavailable. Please try again later.');
+      throw Exception('食物辨識服務暫時無法使用，請稍後再試。');
     }
 
     final url = map['detect_url'] as String? ?? '';
@@ -236,7 +253,7 @@ class ApiService {
     // food_service fallback — external Flask API failed (e.g. DB error)
     if (url.isEmpty || url == 'https://food.bestweiwei.dpdns.org') {
       throw Exception(
-          'Food recognition failed. Please try a clearer photo or check service status.');
+          '食物辨識失敗，請嘗試更清晰的照片或確認服務狀態。');
     }
 
     return url;
@@ -288,7 +305,7 @@ class ApiService {
 
       final msg = (data is Map && data['message'] != null)
           ? data['message'].toString()
-          : 'Hangup failed';
+          : '掛斷失敗';
 
       throw Exception(msg);
     } catch (e) {

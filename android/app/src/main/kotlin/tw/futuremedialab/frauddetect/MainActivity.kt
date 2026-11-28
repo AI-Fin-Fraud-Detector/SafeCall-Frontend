@@ -35,10 +35,15 @@ class MainActivity : FlutterActivity() {
         // 預設關閉。動作會讓機器人以約 0.3 m/s 移動，放在桌上會掉下去。
         // Flutter 端用 setChassisEnabled 開啟。
         private const val CHASSIS_ENABLED_BY_DEFAULT = false
-        private const val VOSK_MODEL_NAME = "vosk-model-small-en-us-0.15"
-        private const val VOSK_MODEL_URL =
-            "https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip"
     }
+
+    // Vosk model per language: "en" (default) or "zh-TW" (Simplified-Chinese model;
+    // the backend normalizes Chinese text to Traditional).
+    private fun voskModelName(lang: String): String =
+        if (lang == "zh-TW") "vosk-model-small-cn-0.22" else "vosk-model-small-en-us-0.15"
+
+    private fun voskModelUrl(lang: String): String =
+        "https://alphacephei.com/vosk/models/${voskModelName(lang)}.zip"
 
     private var robotApi: Any? = null
     private var methodChannel: MethodChannel? = null
@@ -51,6 +56,7 @@ class MainActivity : FlutterActivity() {
 
     // Vosk
     private var voskModel: Model? = null
+    private var voskLang: String = "en"
     private var voskSpeechService: SpeechService? = null
     @Volatile private var voskDownloading = false
 
@@ -163,12 +169,13 @@ class MainActivity : FlutterActivity() {
                 // ── Vosk ──────────────────────────────────────────────────────────
 
                 "checkVoskModel" -> {
-                    val modelDir = File(filesDir, VOSK_MODEL_NAME)
+                    val lang = call.argument<String>("lang") ?: "en"
+                    val modelDir = File(filesDir, voskModelName(lang))
                     result.success(modelDir.exists() && modelDir.isDirectory)
                 }
 
                 "initVosk" -> {
-                    initVosk(result)
+                    initVosk(result, call.argument<String>("lang") ?: "en")
                 }
 
                 "startVoskSTT" -> {
@@ -261,15 +268,17 @@ class MainActivity : FlutterActivity() {
 
     // ── Vosk offline STT ───────────────────────────────────────────────────────
 
-    private fun initVosk(result: MethodChannel.Result) {
-        val modelDir = File(filesDir, VOSK_MODEL_NAME)
+    private fun initVosk(result: MethodChannel.Result, lang: String) {
+        val modelDir = File(filesDir, voskModelName(lang))
 
         if (modelDir.exists() && modelDir.isDirectory) {
             // Already on disk — just load
             Thread {
                 try {
-                    if (voskModel == null) {
+                    if (voskModel == null || voskLang != lang) {
+                        voskModel?.close()
                         voskModel = Model(modelDir.absolutePath)
+                        voskLang = lang
                     }
                     Log.d(TAG, "Vosk model loaded from cache")
                     mainHandler.post { result.success(null) }
@@ -290,11 +299,11 @@ class MainActivity : FlutterActivity() {
 
         // Download → unzip → load
         Thread {
-            val zipFile = File(cacheDir, "$VOSK_MODEL_NAME.zip")
+            val zipFile = File(cacheDir, "${voskModelName(lang)}.zip")
             try {
                 // ── Download ─────────────────────────────────────────
-                Log.d(TAG, "Downloading Vosk model from $VOSK_MODEL_URL")
-                val conn = URL(VOSK_MODEL_URL).openConnection() as HttpURLConnection
+                Log.d(TAG, "Downloading Vosk model from ${voskModelUrl(lang)}")
+                val conn = URL(voskModelUrl(lang)).openConnection() as HttpURLConnection
                 conn.connectTimeout = 15_000
                 conn.readTimeout = 60_000
                 conn.connect()
@@ -331,7 +340,9 @@ class MainActivity : FlutterActivity() {
                 Log.d(TAG, "Vosk model extracted")
 
                 // ── Load ──────────────────────────────────────────────
-                voskModel = Model(File(filesDir, VOSK_MODEL_NAME).absolutePath)
+                voskModel?.close()
+                voskModel = Model(File(filesDir, voskModelName(lang)).absolutePath)
+                voskLang = lang
                 Log.d(TAG, "Vosk model loaded successfully")
                 voskDownloading = false
                 mainHandler.post { result.success(null) }

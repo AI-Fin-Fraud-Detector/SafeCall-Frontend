@@ -57,12 +57,12 @@ class _ContactsPageState extends State<ContactsPage> {
   void initState() {
     super.initState();
     _contacts = [
-      Contact(name: 'Daughter Amy', phone: '0912345678', isTrusted: true, isFrequent: true),
-      Contact(name: 'Son David', phone: '0923456789', isTrusted: true, isFrequent: true),
-      Contact(name: 'Dr. Wang', phone: '0223456789', isTrusted: true),
+      Contact(name: '女兒 Amy', phone: '0912345678', isTrusted: true, isFrequent: true),
+      Contact(name: '兒子 David', phone: '0923456789', isTrusted: true, isFrequent: true),
+      Contact(name: '王醫師', phone: '0223456789', isTrusted: true),
       Contact(name: 'TWM Customer Service', phone: '0800999888'),
-      Contact(name: 'NHI Hotline', phone: '0800030598'),
-      Contact(name: 'Unknown Caller', phone: '0223890000'),
+      Contact(name: '健保專線', phone: '0800030598'),
+      Contact(name: '未知來電', phone: '0223890000'),
     ];
     _searchCtrl.addListener(() {
       setState(() => _query = _searchCtrl.text.toLowerCase());
@@ -123,7 +123,7 @@ class _ContactsPageState extends State<ContactsPage> {
                   SizedBox(width: 10),
                   Expanded(
                     child: Text(
-                      'In Trusted List',
+                      '已在信任名單中',
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w600,
@@ -136,7 +136,7 @@ class _ContactsPageState extends State<ContactsPage> {
             ),
             const SizedBox(height: 14),
             const Text(
-              'Fraud detection will not be activated when calling this contact.',
+              '撥打此聯絡人時不會啟動詐騙偵測。',
               style: TextStyle(fontSize: 15, height: 1.65, color: Colors.black87),
             ),
             const SizedBox(height: 18),
@@ -146,7 +146,7 @@ class _ContactsPageState extends State<ContactsPage> {
                 _confirmRemoveTrust(contact);
               },
               child: const Text(
-                'Remove from Trusted List',
+                '從信任名單移除',
                 style: TextStyle(
                   fontSize: 14,
                   color: Colors.red,
@@ -172,7 +172,7 @@ class _ContactsPageState extends State<ContactsPage> {
               ),
               onPressed: () => Navigator.pop(ctx),
               child: const Text(
-                'Got It',
+                '知道了',
                 style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
               ),
             ),
@@ -191,11 +191,11 @@ class _ContactsPageState extends State<ContactsPage> {
         contentPadding: const EdgeInsets.fromLTRB(24, 0, 24, 0),
         actionsPadding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
         title: const Text(
-          'Add to Trusted List',
+          '加入信任名單',
           style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700),
         ),
         content: Text(
-          'Add "${contact.name}" to trusted list?\n\nFraud detection will not activate when calling this contact.',
+          '要將「${contact.name}」加入信任名單嗎？\n\n撥打此聯絡人時不會啟動詐騙偵測。',
           style: const TextStyle(fontSize: 15, height: 1.65, color: Colors.black87),
         ),
         actions: [
@@ -210,7 +210,7 @@ class _ContactsPageState extends State<ContactsPage> {
                       borderRadius: BorderRadius.circular(12)),
                 ),
                 onPressed: () => Navigator.pop(ctx),
-                child: const Text('Cancel', style: TextStyle(fontSize: 16)),
+                child: const Text('取消', style: TextStyle(fontSize: 16)),
               ),
             ),
             const SizedBox(width: 12),
@@ -228,12 +228,12 @@ class _ContactsPageState extends State<ContactsPage> {
                   setState(() => contact.isTrusted = true);
                   Navigator.pop(ctx);
                   ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                    content: Text('${contact.name} added to trusted list'),
+                    content: Text('${contact.name} 已加入信任名單'),
                     backgroundColor: _kDarkGreen,
                     duration: const Duration(seconds: 2),
                   ));
                 },
-                child: const Text('Confirm',
+                child: const Text('確認',
                     style:
                         TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
               ),
@@ -253,11 +253,11 @@ class _ContactsPageState extends State<ContactsPage> {
         contentPadding: const EdgeInsets.fromLTRB(24, 0, 24, 0),
         actionsPadding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
         title: const Text(
-          'Remove from Trusted List',
+          '從信任名單移除',
           style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700),
         ),
         content: Text(
-          'Remove "${contact.name}" from trusted list?\n\nFraud detection will activate when calling this contact.',
+          '要將「${contact.name}」從信任名單移除嗎？\n\n撥打此聯絡人時將會啟動詐騙偵測。',
           style: const TextStyle(fontSize: 15, height: 1.65, color: Colors.black87),
         ),
         actions: [
@@ -272,7 +272,7 @@ class _ContactsPageState extends State<ContactsPage> {
                       borderRadius: BorderRadius.circular(12)),
                 ),
                 onPressed: () => Navigator.pop(ctx),
-                child: const Text('Cancel', style: TextStyle(fontSize: 16)),
+                child: const Text('取消', style: TextStyle(fontSize: 16)),
               ),
             ),
             const SizedBox(width: 12),
@@ -290,12 +290,12 @@ class _ContactsPageState extends State<ContactsPage> {
                   setState(() => contact.isTrusted = false);
                   Navigator.pop(ctx);
                   ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-                    content: Text('Removed from trusted list'),
+                    content: Text('已從信任名單移除'),
                     backgroundColor: Color(0xFF616161),
                     duration: Duration(seconds: 2),
                   ));
                 },
-                child: const Text('Remove',
+                child: const Text('移除',
                     style:
                         TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
               ),
@@ -355,7 +355,7 @@ class _ContactsPageState extends State<ContactsPage> {
                 size: 26,
               ),
               title: Text(
-                contact.isFrequent ? 'Remove from Frequent' : 'Add to Frequent',
+                contact.isFrequent ? '從常用移除' : '加入常用',
                 style: const TextStyle(fontSize: 16, color: Colors.black87),
               ),
               onTap: () {
@@ -363,8 +363,8 @@ class _ContactsPageState extends State<ContactsPage> {
                 Navigator.pop(ctx);
                 ScaffoldMessenger.of(context).showSnackBar(SnackBar(
                   content: Text(contact.isFrequent
-                      ? '${contact.name} added to frequent'
-                      : '${contact.name} removed from frequent'),
+                      ? '${contact.name} 已加入常用'
+                      : '${contact.name} 已從常用移除'),
                   duration: const Duration(seconds: 2),
                 ));
               },
@@ -379,7 +379,7 @@ class _ContactsPageState extends State<ContactsPage> {
                 size: 26,
               ),
               title: Text(
-                contact.isTrusted ? 'Remove from Trusted' : 'Add to Trusted',
+                contact.isTrusted ? '從信任名單移除' : '加入信任名單',
                 style: const TextStyle(fontSize: 16, color: Colors.black87),
               ),
               onTap: () {
@@ -395,7 +395,7 @@ class _ContactsPageState extends State<ContactsPage> {
             ListTile(
               leading: const Icon(Icons.delete_outline_rounded,
                   color: Colors.red, size: 26),
-              title: const Text('Delete Contact',
+              title: const Text('刪除聯絡人',
                   style: TextStyle(fontSize: 16, color: Colors.red)),
               onTap: () {
                 Navigator.pop(ctx);
@@ -404,10 +404,10 @@ class _ContactsPageState extends State<ContactsPage> {
                   builder: (d) => AlertDialog(
                     shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(20)),
-                    title: const Text('Delete Contact',
+                    title: const Text('刪除聯絡人',
                         style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
                     content: Text(
-                      'Delete "${contact.name}"?',
+                      '要刪除「${contact.name}」嗎？',
                       style: const TextStyle(fontSize: 15, height: 1.6),
                     ),
                     actionsPadding: const EdgeInsets.fromLTRB(24, 0, 24, 20),
@@ -423,7 +423,7 @@ class _ContactsPageState extends State<ContactsPage> {
                                   borderRadius: BorderRadius.circular(12)),
                             ),
                             onPressed: () => Navigator.pop(d),
-                            child: const Text('Cancel', style: TextStyle(fontSize: 16)),
+                            child: const Text('取消', style: TextStyle(fontSize: 16)),
                           ),
                         ),
                         const SizedBox(width: 12),
@@ -441,7 +441,7 @@ class _ContactsPageState extends State<ContactsPage> {
                               setState(() => _contacts.remove(contact));
                               Navigator.pop(d);
                             },
-                            child: const Text('Delete',
+                            child: const Text('刪除',
                                 style: TextStyle(
                                     fontSize: 16, fontWeight: FontWeight.w700)),
                           ),
@@ -486,7 +486,7 @@ class _ContactsPageState extends State<ContactsPage> {
           });
           Navigator.pop(ctx);
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-            content: Text('$name added to contacts'),
+            content: Text('$name 已加入聯絡人'),
             backgroundColor: _kTeal,
             duration: const Duration(seconds: 2),
           ));
@@ -514,7 +514,7 @@ class _ContactsPageState extends State<ContactsPage> {
           onPressed: () => Navigator.of(context).pop(),
         ),
         title: const Text(
-          'Contacts',
+          '聯絡人',
           style: TextStyle(
               fontSize: 20, fontWeight: FontWeight.w700, color: Colors.black87),
         ),
@@ -529,7 +529,7 @@ class _ContactsPageState extends State<ContactsPage> {
               controller: _searchCtrl,
               style: const TextStyle(fontSize: 16, color: Colors.black87),
               decoration: InputDecoration(
-                hintText: 'Search contacts',
+                hintText: '搜尋聯絡人',
                 hintStyle: const TextStyle(color: Colors.black38),
                 prefixIcon: const Icon(Icons.search_rounded,
                     color: Colors.black38, size: 22),
@@ -565,7 +565,7 @@ class _ContactsPageState extends State<ContactsPage> {
                         style: TextStyle(
                             fontSize: 13, color: _kDarkGreen, height: 1.4),
                         children: [
-                          TextSpan(text: 'Contacts with a green shield '),
+                          TextSpan(text: '綠色盾牌標示的聯絡人 '),
                           WidgetSpan(
                             alignment: PlaceholderAlignment.middle,
                             child: Icon(Icons.verified_user_rounded,
@@ -588,7 +588,7 @@ class _ContactsPageState extends State<ContactsPage> {
               padding: const EdgeInsets.only(bottom: 24),
               children: [
                 if (frequent.isNotEmpty) ...[
-                  _SectionHeader(label: 'Frequent'),
+                  _SectionHeader(label: '常用'),
                   for (final c in frequent)
                     _ContactTile(
                       contact: c,
@@ -611,15 +611,15 @@ class _ContactsPageState extends State<ContactsPage> {
                         setState(() => c.isFrequent = !c.isFrequent);
                         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
                           content: Text(c.isFrequent
-                              ? '${c.name} added to frequent contacts'
-                              : '${c.name} removed from frequent contacts'),
+                              ? '${c.name} 已加入常用聯絡人'
+                              : '${c.name} 已從常用聯絡人移除'),
                           duration: const Duration(seconds: 2),
                         ));
                       },
                     ),
                 ],
                 if (others.isNotEmpty) ...[
-                  _SectionHeader(label: 'Others'),
+                  _SectionHeader(label: '其他'),
                   for (final c in others)
                     _ContactTile(
                       contact: c,
@@ -642,8 +642,8 @@ class _ContactsPageState extends State<ContactsPage> {
                         setState(() => c.isFrequent = !c.isFrequent);
                         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
                           content: Text(c.isFrequent
-                              ? '${c.name} added to frequent contacts'
-                              : '${c.name} removed from frequent contacts'),
+                              ? '${c.name} 已加入常用聯絡人'
+                              : '${c.name} 已從常用聯絡人移除'),
                           duration: const Duration(seconds: 2),
                         ));
                       },
@@ -654,7 +654,7 @@ class _ContactsPageState extends State<ContactsPage> {
                     padding: EdgeInsets.only(top: 60),
                     child: Center(
                       child: Text(
-                        'No contacts found',
+                        '找不到聯絡人',
                         style:
                             TextStyle(fontSize: 16, color: Colors.black38),
                       ),
@@ -675,7 +675,7 @@ class _ContactsPageState extends State<ContactsPage> {
                     onPressed: _showAddContactSheet,
                     icon: const Icon(Icons.person_add_rounded, size: 22),
                     label: const Text(
-                      'Add Contact',
+                      '新增聯絡人',
                       style: TextStyle(
                           fontSize: 16, fontWeight: FontWeight.w700),
                     ),
@@ -819,7 +819,7 @@ class _ContactTile extends StatelessWidget {
                             Icon(Icons.verified_user_rounded,
                                 color: _kGreen, size: 16),
                             SizedBox(width: 4),
-                            Text('Trusted',
+                            Text('信任',
                                 style: TextStyle(
                                   fontSize: 13,
                                   fontWeight: FontWeight.w600,
@@ -842,7 +842,7 @@ class _ContactTile extends StatelessWidget {
                             Icon(Icons.add_rounded,
                                 color: Colors.black45, size: 16),
                             SizedBox(width: 4),
-                            Text('Trust',
+                            Text('信任',
                                 style: TextStyle(
                                     fontSize: 13, color: Colors.black54)),
                           ],
@@ -926,7 +926,7 @@ class _AddContactSheetState extends State<_AddContactSheet> {
           ),
           const SizedBox(height: 20),
           const Text(
-            'Add Contact',
+            '新增聯絡人',
             style: TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.w700,
@@ -935,7 +935,7 @@ class _AddContactSheetState extends State<_AddContactSheet> {
           const SizedBox(height: 20),
 
           // Name
-          const Text('Name',
+          const Text('姓名',
               style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
@@ -944,12 +944,12 @@ class _AddContactSheetState extends State<_AddContactSheet> {
           TextField(
             controller: widget.nameCtrl,
             style: const TextStyle(fontSize: 16, color: Colors.black87),
-            decoration: _fieldDeco('e.g. Mom, Amy'),
+            decoration: _fieldDeco('例如：媽媽、Amy'),
           ),
           const SizedBox(height: 16),
 
           // Phone
-          const Text('Phone Number',
+          const Text('電話號碼',
               style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
@@ -959,7 +959,7 @@ class _AddContactSheetState extends State<_AddContactSheet> {
             controller: widget.phoneCtrl,
             keyboardType: TextInputType.phone,
             style: const TextStyle(fontSize: 16, color: Colors.black87),
-            decoration: _fieldDeco('e.g. 0912-345-678'),
+            decoration: _fieldDeco('例如：0912-345-678'),
           ),
           const SizedBox(height: 20),
 
@@ -991,7 +991,7 @@ class _AddContactSheetState extends State<_AddContactSheet> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Add to Trusted List',
+                          '加入信任名單',
                           style: TextStyle(
                             fontSize: 15,
                             fontWeight: FontWeight.w600,
@@ -1000,7 +1000,7 @@ class _AddContactSheetState extends State<_AddContactSheet> {
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          'Calls to this contact will not trigger fraud detection',
+                          '撥打此聯絡人時不會觸發詐騙偵測',
                           style: TextStyle(
                             fontSize: 12,
                             color: _addToTrust
@@ -1056,7 +1056,7 @@ class _AddContactSheetState extends State<_AddContactSheet> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Add to Frequent Contacts',
+                          '加入常用聯絡人',
                           style: TextStyle(
                             fontSize: 15,
                             fontWeight: FontWeight.w600,
@@ -1067,7 +1067,7 @@ class _AddContactSheetState extends State<_AddContactSheet> {
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          'Will appear at the top of your contacts list',
+                          '將顯示在聯絡人列表最上方',
                           style: TextStyle(
                             fontSize: 12,
                             color: _addToFrequent
@@ -1106,14 +1106,14 @@ class _AddContactSheetState extends State<_AddContactSheet> {
                 final phone = _stripPhone(widget.phoneCtrl.text.trim());
                 if (name.isEmpty || phone.isEmpty) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Please enter name and phone number')),
+                    const SnackBar(content: Text('請輸入姓名與電話號碼')),
                   );
                   return;
                 }
                 widget.onConfirm(name, phone, _addToTrust, _addToFrequent);
               },
               child: const Text(
-                'Add Contact',
+                '新增聯絡人',
                 style:
                     TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
               ),

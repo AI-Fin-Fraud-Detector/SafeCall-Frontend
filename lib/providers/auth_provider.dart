@@ -9,6 +9,7 @@ import '/services/secure_storage.dart';
 import '/config/api_config.dart';
 import 'package:get_it/get_it.dart';
 import '../di/service_locator.dart';
+import '../services/language_mode.dart';
 
 
 class AuthProvider extends ChangeNotifier {
@@ -44,6 +45,7 @@ class AuthProvider extends ChangeNotifier {
 
     if (_token != null && _token!.isNotEmpty) {
       sl<ApiService>().setAccessToken(_token);
+      LanguageMode.load();
       await _registerFcmToken();
 
       // Sync active call status on app startup (cold start)
@@ -92,6 +94,7 @@ class AuthProvider extends ChangeNotifier {
       final res = await _api.login(LoginRequest(email: email, password: password));
       _token = res.accessToken;
       GetIt.I<ApiService>().setAccessToken(res.accessToken);
+      LanguageMode.load();
       _uuid = res.uuid;
       _name = res.name;
       _email = res.email;

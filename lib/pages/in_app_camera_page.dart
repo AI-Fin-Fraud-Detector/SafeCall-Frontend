@@ -35,7 +35,7 @@ class _InAppCameraPageState extends State<InAppCameraPage> {
     if (!cameraStatus.isGranted) {
       setState(() {
         _initializing = false;
-        _error = 'Camera permission denied. Please enable in Settings.';
+        _error = '未授權相機權限，請至設定中開啟。';
       });
       return;
     }
@@ -46,7 +46,7 @@ class _InAppCameraPageState extends State<InAppCameraPage> {
       if (_cameras!.isEmpty) {
         setState(() {
           _initializing = false;
-          _error = 'No camera found on this device.';
+          _error = '此裝置找不到相機。';
         });
         return;
       }
@@ -76,7 +76,7 @@ class _InAppCameraPageState extends State<InAppCameraPage> {
     } catch (e) {
       setState(() {
         _initializing = false;
-        _error = 'Camera error: $e';
+        _error = '相機錯誤：$e';
       });
     }
   }
@@ -93,7 +93,7 @@ class _InAppCameraPageState extends State<InAppCameraPage> {
       if (mounted) {
         setState(() {
           _capturing = false;
-          _error = 'Capture failed: $e';
+          _error = '拍攝失敗：$e';
         });
       }
     }

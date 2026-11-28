@@ -30,7 +30,7 @@ class _RecipeWebViewPageState extends State<RecipeWebViewPage> {
         backgroundColor: backgroundColor,
         leading: BackButton(onPressed: () => Navigator.pop(context)),
         title: Text(
-          'Recipe',
+          '食譜',
           style: GoogleFonts.itim(fontSize: 22, color: textColor),
         ),
       ),
