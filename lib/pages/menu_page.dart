@@ -18,7 +18,7 @@ class MenuPage extends StatefulWidget {
 
 class _MenuPageState extends State<MenuPage> {
   static const _icons  = [Icons.contacts, Icons.history, Icons.fastfood, Icons.support_agent, Icons.settings];
-  static const _labels = ['聯絡人', '通話紀錄', '食物辨識', '管家', '設定'];
+  static const _labels = ['Contacts', 'Call History', 'Food Recognition', 'Butler', 'Settings'];
   static const _routes = ['/contacts', '/conversations', '/food', '/butler', '/settings'];
 
   Timer? _callTimer;
@@ -57,11 +57,11 @@ class _MenuPageState extends State<MenuPage> {
       backgroundColor: backgroundColor,
       appBar: AppBar(
         backgroundColor: backgroundColor,
-        title: const Text('選單'),
+        title: const Text('Menu'),
         actions: [
             IconButton(
               icon: const Icon(Icons.bug_report_outlined),
-              tooltip: '除錯紀錄',
+              tooltip: 'Debug Log',
               onPressed: () => Navigator.push(
                 context,
                 MaterialPageRoute(builder: (_) => const DebugLogPage()),

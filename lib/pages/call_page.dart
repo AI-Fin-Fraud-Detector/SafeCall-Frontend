@@ -34,10 +34,10 @@ Color _riskFg(int score) {
 }
 
 String _riskLabel(int score) {
-  if (score < 40) return '安全';
-  if (score < 60) return '注意';
-  if (score < 80) return '警告';
-  return '危險';
+  if (score < 40) return 'Safe';
+  if (score < 60) return 'Caution';
+  if (score < 80) return 'Warning';
+  return 'Danger';
 }
 
 // ── Call mode ─────────────────────────────────────────────────────────────────
@@ -383,7 +383,7 @@ class _CallPageState extends State<CallPage> with WidgetsBindingObserver {
             ? widget.callerNumber!
             : (cp.callerPhone?.isNotEmpty == true
                 ? cp.callerPhone!
-                : (cp.callId ?? '隱藏號碼')));
+                : (cp.callId ?? 'Private Number')));
     final List<TranscriptEntry> transcript =
         _isMock ? _mockTranscript : cp.fcmTranscript;
 
@@ -424,9 +424,9 @@ class _CallPageState extends State<CallPage> with WidgetsBindingObserver {
         spacing: 8,
         runSpacing: 6,
         children: [
-          const _Pill(label: '詐騙偵測中'),
+          const _Pill(label: 'Fraud Detection Active'),
           _Pill(
-            label: (_isOutgoing || _userAnswered) ? '監聽中' : 'AI 接聽中',
+            label: (_isOutgoing || _userAnswered) ? 'Monitoring Active' : 'AI Answering',
           ),
         ],
       ),
@@ -437,19 +437,19 @@ class _CallPageState extends State<CallPage> with WidgetsBindingObserver {
     switch (callerType) {
       case 'contact':
         return _callerTypeBadge(
-          label: '聯絡人',
+          label: 'Contact',
           color: const Color(0xFF4CAF50),
         );
 
       case 'non_contact':
         return _callerTypeBadge(
-          label: '未知號碼',
+          label: 'Unknown number',
           color: const Color(0xFFF39C12),
         );
 
       case 'private':
         return _callerTypeBadge(
-          label: '隱藏號碼',
+          label: 'Private Number',
           color: const Color(0xFFF44336),
         );
 
@@ -490,12 +490,12 @@ class _CallPageState extends State<CallPage> with WidgetsBindingObserver {
           _buildCallerTypeBadge(callerType);
 
     final String label = _isOutgoing
-        ? (widget.contactName ?? '撥出通話')
+        ? (widget.contactName ?? 'Outgoing Call')
         : (widget.contactName ?? caller);
 
     final String topLabel = _isOutgoing
-        ? '撥出'
-        : (_userAnswered ? '通話中' : '來電');
+        ? 'Outgoing'
+        : (_userAnswered ? 'In Call' : 'Incoming');
 
     final bool showNumberBelow =
         widget.contactName != null && widget.callerNumber != null;
@@ -564,13 +564,13 @@ class _CallPageState extends State<CallPage> with WidgetsBindingObserver {
             ),
             const SizedBox(width: 12),
             const Text(
-              '分析通話中…',
+              'Analyzing call...',
               style: TextStyle(fontSize: 18, color: Colors.white54),
             ),
             const Spacer(),
             if (!_isOutgoing && !_userAnswered)
               const Text(
-                'AI 正在替您接聽',
+                'AI is answering for you',
                 style: TextStyle(fontSize: 14, color: Colors.white38),
               ),
           ],
@@ -615,7 +615,7 @@ class _CallPageState extends State<CallPage> with WidgetsBindingObserver {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      '風險分數',
+                      'Risk Score',
                       style: TextStyle(
                         fontSize: 14,
                         color: fg.withValues(alpha: 0.75),
@@ -743,7 +743,7 @@ class _CallPageState extends State<CallPage> with WidgetsBindingObserver {
                   ),
                   const SizedBox(width: 6),
                   Text(
-                    '正在更新風險評估…',
+                    'Updating risk assessment...',
                     style: TextStyle(
                       fontSize: 13,
                       color: fg.withValues(alpha: 0.9),
@@ -762,7 +762,7 @@ class _CallPageState extends State<CallPage> with WidgetsBindingObserver {
               ),
               const SizedBox(width: 4),
               Text(
-                '風險分數會每隔幾次對話更新',
+                'Risk score updates every few exchanges',
                 style: TextStyle(
                   fontSize: 13,
                   color: fg.withValues(alpha: 0.65),
@@ -806,12 +806,12 @@ class _CallPageState extends State<CallPage> with WidgetsBindingObserver {
           ),
           const SizedBox(height: 10),
           const Text(
-            '等待來電者說話',
+            'Waiting for caller to speak',
             style: TextStyle(fontSize: 18, color: Colors.white54),
           ),
           const SizedBox(height: 6),
           const Text(
-            '通話內容將顯示在這裡',
+            'Call content will appear here',
             style: TextStyle(fontSize: 15, color: Colors.white30),
           ),
         ],
@@ -897,7 +897,7 @@ class _CallPageState extends State<CallPage> with WidgetsBindingObserver {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '來電看起來安全',
+                  'Call appears safe',
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
@@ -906,7 +906,7 @@ class _CallPageState extends State<CallPage> with WidgetsBindingObserver {
                 ),
                 SizedBox(height: 2),
                 Text(
-                  '詐騙風險低，可以安心接聽',
+                  'Low fraud risk — safe to answer',
                   style: TextStyle(fontSize: 14, color: Color(0xFF81C784)),
                 ),
               ],
@@ -936,7 +936,7 @@ class _CallPageState extends State<CallPage> with WidgetsBindingObserver {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '偵測到高風險詐騙',
+                  'High-risk fraud detected',
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
@@ -945,7 +945,7 @@ class _CallPageState extends State<CallPage> with WidgetsBindingObserver {
                 ),
                 SizedBox(height: 2),
                 Text(
-                  '強烈建議立即掛斷',
+                  'Strongly recommend hanging up now',
                   style: TextStyle(fontSize: 15, color: Color(0xFFFF8A80)),
                 ),
               ],
@@ -972,7 +972,7 @@ class _CallPageState extends State<CallPage> with WidgetsBindingObserver {
         if (!showMonitor) ...[
           Expanded(
             child: _Btn(
-              label: '接聽',
+              label: 'Answer Call',
               icon: Icons.call,
               color: const Color(0xFF4CAF50),
               filled: false,
@@ -983,7 +983,7 @@ class _CallPageState extends State<CallPage> with WidgetsBindingObserver {
         ],
         Expanded(
           child: _Btn(
-            label: showMonitor ? '繼續通話' : '掛斷',
+            label: showMonitor ? 'Continue' : 'Hang Up',
             icon: showMonitor ? Icons.phone_in_talk_rounded : Icons.call_end,
             color: showMonitor
                 ? const Color(0xFF4CAF50)
@@ -996,7 +996,7 @@ class _CallPageState extends State<CallPage> with WidgetsBindingObserver {
           const SizedBox(width: 12),
           Expanded(
             child: _Btn(
-              label: '掛斷',
+              label: 'Hang Up',
               icon: Icons.call_end,
               color: const Color(0xFFF44336),
               filled: true,
@@ -1016,7 +1016,7 @@ class _CallPageState extends State<CallPage> with WidgetsBindingObserver {
           child: Opacity(
             opacity: 0.4,
             child: _Btn(
-              label: showMonitor ? '繼續通話' : '仍要接聽',
+              label: showMonitor ? 'Continue' : 'Still Answer',
               icon: showMonitor
                   ? Icons.phone_in_talk_rounded
                   : Icons.call,
@@ -1030,7 +1030,7 @@ class _CallPageState extends State<CallPage> with WidgetsBindingObserver {
         Expanded(
           flex: 2,
           child: _Btn(
-            label: '立即掛斷',
+            label: 'Hang Up Now',
             icon: Icons.call_end,
             color: const Color(0xFFF44336),
             filled: true,
@@ -1105,7 +1105,7 @@ class _CallPageState extends State<CallPage> with WidgetsBindingObserver {
       final scamThreshold = _cp.ssciData?.scamThreshold;
       unawaited(_cp.hangup());
       if (mounted) {
-        final display = widget.contactName ?? widget.callerNumber ?? '未知';
+        final display = widget.contactName ?? widget.callerNumber ?? 'Unknown';
         final number = widget.callerNumber ?? '';
         final nav = Navigator.of(context);
         nav.pushReplacement(

@@ -45,7 +45,7 @@ class _SettingsPageState extends State<SettingsPage> {
 
         setState(() {
           _loadingLineStatus = false;
-          _error = '無法取得 LINE 綁定狀態：$e';
+          _error = 'Unable to get LINE binding status: $e';
         });
       }
     }
@@ -88,16 +88,16 @@ class _SettingsPageState extends State<SettingsPage> {
       setState(() {
         if (bindingCompleted) {
           _lineBound = true;
-          _message = 'LINE 帳號已連結。';
+          _message = 'LINE account connected.';
         } else {
-          _message = 'LINE 綁定未完成。';
+          _message = 'LINE binding was not completed.';
         }
       });
     } catch (e) {
       if (!mounted) return;
 
       setState(() {
-        _error = 'LINE 綁定失敗：$e';
+        _error = 'LINE binding failed: $e';
       });
     } finally {
       if (mounted) {
@@ -114,18 +114,18 @@ class _SettingsPageState extends State<SettingsPage> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('解除 LINE 綁定'),
+        title: const Text('Unbind LINE'),
         content: const Text(
-          '解除後將不再收到 LINE 詐騙警示，確定要解除綁定嗎？',
+          'You will no longer receive scam alerts on LINE. Unbind?',
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
-            child: const Text('取消'),
+            child: const Text('Cancel'),
           ),
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, true),
-            child: const Text('解除綁定'),
+            child: const Text('Unbind'),
           ),
         ],
       ),
@@ -146,13 +146,13 @@ class _SettingsPageState extends State<SettingsPage> {
 
       setState(() {
         _lineBound = false;
-        _message = 'LINE 帳號已解除綁定。';
+        _message = 'LINE account unbound.';
       });
     } catch (e) {
       if (!mounted) return;
 
       setState(() {
-        _error = 'LINE 解除綁定失敗：$e';
+        _error = 'LINE unbind failed: $e';
       });
     } finally {
       if (mounted) {
@@ -243,9 +243,9 @@ class _SettingsPageState extends State<SettingsPage> {
     setState(() => _savingLanguage = true);
     try {
       await LanguageMode.set(mode);
-      if (mounted) setState(() => _message = mode == LanguageMode.zhTW ? '已切換為中文模式' : 'Switched to English');
+      if (mounted) setState(() => _message = mode == LanguageMode.zhTW ? 'Switched to Chinese mode' : 'Switched to English');
     } catch (e) {
-      if (mounted) setState(() => _error = '語言設定失敗：$e');
+      if (mounted) setState(() => _error = 'Failed to set language: $e');
     } finally {
       if (mounted) setState(() => _savingLanguage = false);
     }
@@ -258,19 +258,19 @@ class _SettingsPageState extends State<SettingsPage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            '語言 / Language',
+            'Language',
             style: GoogleFonts.itim(fontSize: 17, color: textColor),
           ),
           const SizedBox(height: 4),
           Text(
-            '中文模式：用中文說話、中文 TTS 與中文介面；系統內部仍以英文判斷。',
+            'Chinese mode: speak Chinese, hear Chinese voice and see Chinese conversations. Internal analysis still uses English.',
             style: GoogleFonts.itim(fontSize: 13, color: textColor.withValues(alpha: 0.6)),
           ),
           const SizedBox(height: 12),
           SegmentedButton<String>(
             segments: const [
               ButtonSegment(value: LanguageMode.en, label: Text('English')),
-              ButtonSegment(value: LanguageMode.zhTW, label: Text('繁體中文')),
+              ButtonSegment(value: LanguageMode.zhTW, label: Text('Chinese (Traditional)')),
             ],
             selected: {mode},
             onSelectionChanged: _savingLanguage
@@ -293,7 +293,7 @@ class _SettingsPageState extends State<SettingsPage> {
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
-          '設定',
+          'Settings',
           style: GoogleFonts.itim(
             fontSize: 24,
             color: textColor,
@@ -305,7 +305,7 @@ class _SettingsPageState extends State<SettingsPage> {
           padding: const EdgeInsets.all(16),
           children: [
             Text(
-              '通知',
+              'Notification',
               style: GoogleFonts.itim(
                 fontSize: 17,
                 color: textColor,
@@ -319,13 +319,13 @@ class _SettingsPageState extends State<SettingsPage> {
                   ? Icons.check_circle_outline
                   : Icons.chat_bubble_outline,
               title: _lineBound
-                  ? 'LINE 已連結'
-                  : '綁定 LINE',
+                  ? 'LINE Connected'
+                  : 'Bind LINE',
               subtitle: _loadingLineStatus
-                  ? '正在檢查 LINE 綁定狀態…'
+                  ? 'Checking LINE binding status...'
                   : _lineBound
-                      ? 'LINE 帳號已連結至 SafeCall，點擊即可解除綁定'
-                      : '將 LINE 帳號連結至 SafeCall',
+                      ? 'Your LINE account is connected to SafeCall. Tap to unbind'
+                      : 'Connect your LINE account to SafeCall',
               loading:
                   _bindingLine || _loadingLineStatus,
               onTap:
@@ -444,11 +444,11 @@ class _LineQrDialogState extends State<_LineQrDialog> {
         Uri.parse(widget.url),
         mode: LaunchMode.externalApplication,
       );
-      if (!launched) throw Exception('無法開啟 LINE 登入頁面。');
+      if (!launched) throw Exception('Unable to open LINE Login page.');
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('無法開啟 LINE 登入：$e')),
+        SnackBar(content: Text('Could not open LINE login: $e')),
       );
     }
   }
@@ -458,7 +458,7 @@ class _LineQrDialogState extends State<_LineQrDialog> {
     return AlertDialog(
       backgroundColor: backgroundColor,
       title: Text(
-        '綁定 LINE',
+        'Bind LINE',
         style: GoogleFonts.itim(fontSize: 22, color: textColor),
       ),
       content: Column(
@@ -475,7 +475,7 @@ class _LineQrDialogState extends State<_LineQrDialog> {
           ),
           const SizedBox(height: 16),
           Text(
-            '請用手機掃描此 QR Code，登入 LINE 並允許存取。',
+            'Scan this QR code with your phone, then log in to LINE and allow access.',
             textAlign: TextAlign.center,
             style: GoogleFonts.itim(fontSize: 15, color: textColor),
           ),
@@ -484,7 +484,7 @@ class _LineQrDialogState extends State<_LineQrDialog> {
             onPressed: _openOnThisDevice,
             icon: const Icon(Icons.open_in_new),
             label: Text(
-              '在此裝置開啟 LINE',
+              'Open LINE on this device',
               style: GoogleFonts.itim(fontSize: 16, color: textColor),
             ),
           ),
@@ -500,7 +500,7 @@ class _LineQrDialogState extends State<_LineQrDialog> {
         TextButton(
           onPressed: () => Navigator.pop(context, false),
           child: Text(
-            '取消',
+            'Cancel',
             style: GoogleFonts.itim(fontSize: 16, color: textColor),
           ),
         ),

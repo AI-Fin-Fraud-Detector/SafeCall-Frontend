@@ -23,7 +23,7 @@ class _ButlerChatPageState extends State<ButlerChatPage> {
   final List<_ChatMessage> _messages = [
     _ChatMessage(
       from: _Speaker.butler,
-      text: "晚安，我是您的管家，今天有什麼可以幫您？",
+      text: "Good evening. I'm your Butler. How can I help you today?",
       time: _fmtTime(DateTime.now()),
     ),
   ];
@@ -32,7 +32,7 @@ class _ButlerChatPageState extends State<ButlerChatPage> {
   bool _isLoading = false;
   bool _isRecording = false;
   bool _isBusy = false;
-  String _liveTranscript = '點擊麥克風開始錄音…';
+  String _liveTranscript = 'Tap mic to start recording...';
 
   // true → auto-send on final result; false → manual stop, fill text only
   bool _autoSendOnResult = false;
@@ -126,7 +126,7 @@ class _ButlerChatPageState extends State<ButlerChatPage> {
     if (isFinal) {
       setState(() {
         _isRecording = false;
-        _liveTranscript = text.isNotEmpty ? text : '未偵測到語音。';
+        _liveTranscript = text.isNotEmpty ? text : 'No speech detected.';
         if (text.isNotEmpty) _textController.text = text;
       });
 
@@ -138,7 +138,7 @@ class _ButlerChatPageState extends State<ButlerChatPage> {
       }
     } else {
       setState(() {
-        _liveTranscript = text.isNotEmpty ? text : '聆聽中…';
+        _liveTranscript = text.isNotEmpty ? text : 'Listening…';
       });
     }
   }
@@ -148,8 +148,8 @@ class _ButlerChatPageState extends State<ButlerChatPage> {
     setState(() {
       _voskDownloadProgress = percent;
       _liveTranscript = percent == -1
-          ? '解壓縮模型中…'
-          : '下載語音模型中… $percent%';
+          ? 'Extracting model…'
+          : 'Downloading voice model… $percent%';
     });
   }
 
@@ -163,7 +163,7 @@ class _ButlerChatPageState extends State<ButlerChatPage> {
         if (mounted) {
           setState(() {
             _isBusy = false;
-            _liveTranscript = '網頁語音功能無法使用';
+            _liveTranscript = 'Web speech not available';
           });
         }
         return;
@@ -172,7 +172,7 @@ class _ButlerChatPageState extends State<ButlerChatPage> {
       setState(() {
         _isBusy = false;
         _isRecording = true;
-        _liveTranscript = '聆聽中…';
+        _liveTranscript = 'Listening…';
         _textController.clear();
       });
       _autoSendOnResult = true;
@@ -198,7 +198,7 @@ class _ButlerChatPageState extends State<ButlerChatPage> {
       if (!_voskModelReady) {
         setState(() {
           _voskDownloadProgress = 0;
-          _liveTranscript = '準備語音模型中…';
+          _liveTranscript = 'Preparing voice model…';
         });
 
         try {
@@ -212,7 +212,7 @@ class _ButlerChatPageState extends State<ButlerChatPage> {
             setState(() {
               _isBusy = false;
               _voskDownloadProgress = null;
-              _liveTranscript = '模型下載失敗：$e';
+              _liveTranscript = 'Model download failed: $e';
             });
           }
           return;
@@ -229,8 +229,8 @@ class _ButlerChatPageState extends State<ButlerChatPage> {
             _micPermissionGranted = false;
             _isPermanentlyDenied = isPermanentlyDenied;
             _liveTranscript = isPermanentlyDenied
-                ? '未授權麥克風權限，請點擊設定圖示開啟設定。'
-                : '需要麥克風權限。';
+                ? 'Microphone permission denied. Tap settings icon to open Settings.'
+                : 'Microphone permission is required.';
           });
         }
         return;
@@ -245,7 +245,7 @@ class _ButlerChatPageState extends State<ButlerChatPage> {
     setState(() {
       _isBusy = false;
       _isRecording = true;
-      _liveTranscript = '聆聽中…';
+      _liveTranscript = 'Listening…';
       _textController.clear();
     });
     _autoSendOnResult = true;
@@ -270,14 +270,14 @@ class _ButlerChatPageState extends State<ButlerChatPage> {
         _isRecording = false;
         _liveTranscript = _textController.text.isNotEmpty
             ? _textController.text
-            : '點擊麥克風開始錄音…';
+            : 'Tap mic to start recording...';
       });
       return;
     }
 
     setState(() {
       _isBusy = true;
-      _liveTranscript = '啟動麥克風中…';
+      _liveTranscript = 'Starting microphone…';
     });
 
     try {
@@ -288,7 +288,7 @@ class _ButlerChatPageState extends State<ButlerChatPage> {
           _isBusy = false;
           _isRecording = false;
           _autoSendOnResult = false;
-          _liveTranscript = '麥克風錯誤：$e';
+          _liveTranscript = 'Mic error: $e';
         });
       }
     }
@@ -327,7 +327,7 @@ class _ButlerChatPageState extends State<ButlerChatPage> {
       _textController.clear();
       _isLoading = true;
       _isRecording = false;
-      _liveTranscript = '管家思考中…';
+      _liveTranscript = 'Butler is thinking…';
     });
     _scrollToBottom();
 
@@ -347,7 +347,7 @@ class _ButlerChatPageState extends State<ButlerChatPage> {
           text: result.text.isNotEmpty ? result.text : '(no response)',
           time: _fmtTime(DateTime.now()),
         ));
-        _liveTranscript = '點擊麥克風開始錄音…';
+        _liveTranscript = 'Tap mic to start recording...';
       });
       _scrollToBottom();
 
@@ -358,7 +358,7 @@ class _ButlerChatPageState extends State<ButlerChatPage> {
             if (!mounted) return;
             setState(() {
               _isLoading = false;
-              _liveTranscript = '聆聽中…';
+              _liveTranscript = 'Listening…';
             });
             _startSTT();
           },
@@ -374,7 +374,7 @@ class _ButlerChatPageState extends State<ButlerChatPage> {
           text: 'Error: $e',
           time: _fmtTime(DateTime.now()),
         ));
-        _liveTranscript = '點擊麥克風開始錄音…';
+        _liveTranscript = 'Tap mic to start recording...';
       });
       _scrollToBottom();
       if (mounted) setState(() => _isLoading = false);
@@ -397,7 +397,7 @@ class _ButlerChatPageState extends State<ButlerChatPage> {
         backgroundColor: backgroundColor,
         leading: BackButton(onPressed: () => Navigator.pop(context)),
         title: Text(
-          '管家',
+          'Butler',
           style: GoogleFonts.itim(fontSize: 24, color: textColor),
         ),
       ),
@@ -430,7 +430,7 @@ class _ButlerChatPageState extends State<ButlerChatPage> {
                 child: Column(
                   children: [
                     Text(
-                      _isRecording ? '聆聽中…' : '已暫停',
+                      _isRecording ? 'Listening…' : 'Paused',
                       style:
                           GoogleFonts.itim(fontSize: 14, color: Colors.white70),
                     ),
@@ -492,7 +492,7 @@ class _ButlerChatPageState extends State<ButlerChatPage> {
                                     color: textColor, fontSize: 16),
                                 decoration: InputDecoration(
                                   border: InputBorder.none,
-                                  hintText: '輸入訊息…',
+                                  hintText: 'Type a message...',
                                   hintStyle: GoogleFonts.itim(
                                       color: textColor, fontSize: 16),
                                 ),

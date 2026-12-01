@@ -129,19 +129,19 @@ class _SsciPanelState extends State<SsciPanel> with TickerProviderStateMixin {
     switch (callerType) {
       case 'contact':
         return _callerTypeBadge(
-          label: '聯絡人',
+          label: 'Contact',
           color: const Color(0xFF27AE60),
         );
 
       case 'non_contact':
         return _callerTypeBadge(
-          label: '未知號碼',
+          label: 'Unknown number',
           color: const Color(0xFFF39C12),
         );
 
       case 'private':
         return _callerTypeBadge(
-          label: '隱藏號碼',
+          label: 'Private Number',
           color: const Color(0xFFE74C3C),
         );
 

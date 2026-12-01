@@ -245,7 +245,7 @@ class ApiService {
 
     // Backend signals explicit failure
     if (map.containsKey('error')) {
-      throw Exception('食物辨識服務暫時無法使用，請稍後再試。');
+      throw Exception('Food recognition unavailable. Please try again later.');
     }
 
     final url = map['detect_url'] as String? ?? '';
@@ -253,7 +253,7 @@ class ApiService {
     // food_service fallback — external Flask API failed (e.g. DB error)
     if (url.isEmpty || url == 'https://food.bestweiwei.dpdns.org') {
       throw Exception(
-          '食物辨識失敗，請嘗試更清晰的照片或確認服務狀態。');
+          'Food recognition failed. Please try a clearer photo or check service status.');
     }
 
     return url;
@@ -305,7 +305,7 @@ class ApiService {
 
       final msg = (data is Map && data['message'] != null)
           ? data['message'].toString()
-          : '掛斷失敗';
+          : 'Hangup failed';
 
       throw Exception(msg);
     } catch (e) {

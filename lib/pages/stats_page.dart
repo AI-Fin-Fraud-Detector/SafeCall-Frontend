@@ -37,19 +37,19 @@ class StatsPage extends StatelessWidget {
         backgroundColor: backgroundColor,
         leading: BackButton(onPressed: () => Navigator.pop(context)),
         title: Text(
-          '統計',
+          'Stats',
           style: GoogleFonts.itim(fontSize: 24, color: textColor),
         ),
         actions: [
           if (stats.isNotEmpty)
             IconButton(
-              tooltip: '清除統計紀錄',
+              tooltip: 'Clear statistics records',
               icon: const Icon(Icons.delete_outline),
               color: Colors.redAccent,
               onPressed: () {
                 context.read<CallProvider>().clearStats();
                 ScaffoldMessenger.of(context)
-                    .showSnackBar(const SnackBar(content: Text('統計紀錄已清除')));
+                    .showSnackBar(const SnackBar(content: Text('Statistics records have been cleared')));
               },
             ),
         ],
@@ -57,7 +57,7 @@ class StatsPage extends StatelessWidget {
       body: stats.isEmpty
           ? Center(
               child: Text(
-                '目前沒有回報紀錄。\n請點選下方按鈕，在通話監控中回報。',
+                'There is currently no report record.\nPlease click the button below to report in Call Monitor.',
                 textAlign: TextAlign.center,
                 style: GoogleFonts.itim(fontSize: 16, color: Colors.grey),
               ),
@@ -68,7 +68,7 @@ class StatsPage extends StatelessWidget {
               itemBuilder: (context, index) {
                 final r = stats[index];
                 final color = _stageColor(r.stage); // 以 stage 分色
-                final stageText = r.stage == null ? '非詐騙' : '階段：${r.stage}';
+                final stageText = r.stage == null ? 'Non-fraud' : 'Stage: ${r.stage}';
                 final isFraud = r.decision == 'confirm_fraud';
 
                 return Card(
@@ -114,7 +114,7 @@ class StatsPage extends StatelessWidget {
                                 borderRadius: BorderRadius.circular(10),
                               ),
                               child: Text(
-                                isFraud ? '使用者判定：詐騙' : '使用者判定：非詐騙',
+                                isFraud ? 'User judgment: fraud' : 'User judgment: not fraud',
                                 style: GoogleFonts.itim(
                                   fontSize: 13,
                                   color: isFraud ? Colors.red : Colors.green,
@@ -132,7 +132,7 @@ class StatsPage extends StatelessWidget {
                       ],
                     ),
                     trailing: IconButton(
-                      tooltip: '刪除此紀錄',
+                      tooltip: 'Remove this record',
                       icon: const Icon(Icons.close),
                       onPressed: () {
                         context.read<CallProvider>().removeStatAt(index);

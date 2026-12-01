@@ -236,7 +236,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       navigatorKey: navigatorKey,
-      title: 'SafeCall 詐騙偵測',
+      title: 'Fraud Detect App',
       theme: ThemeData(
         textTheme: GoogleFonts.itimTextTheme(),
         primaryTextTheme: GoogleFonts.itimTextTheme(),

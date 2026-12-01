@@ -12,23 +12,23 @@ class DebugLogPage extends StatelessWidget {
       backgroundColor: const Color(0xFF0D0D1A),
       appBar: AppBar(
         backgroundColor: const Color(0xFF0D0D1A),
-        title: const Text('除錯紀錄', style: TextStyle(color: Colors.white70)),
+        title: const Text('Debug Log', style: TextStyle(color: Colors.white70)),
         iconTheme: const IconThemeData(color: Colors.white70),
         actions: [
           IconButton(
             icon: const Icon(Icons.copy_rounded),
-            tooltip: '全部複製',
+            tooltip: 'Copy all',
             onPressed: () {
               Clipboard.setData(
                   ClipboardData(text: DebugLogger.I.allText));
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('已複製到剪貼簿')),
+                const SnackBar(content: Text('Copied to clipboard')),
               );
             },
           ),
           IconButton(
             icon: const Icon(Icons.delete_outline_rounded),
-            tooltip: '清除',
+            tooltip: 'Clear',
             onPressed: () => DebugLogger.I.clear(),
           ),
         ],
@@ -38,7 +38,7 @@ class DebugLogPage extends StatelessWidget {
         builder: (context, logs, _) {
           if (logs.isEmpty) {
             return const Center(
-              child: Text('尚無紀錄。',
+              child: Text('No logs yet.',
                   style: TextStyle(color: Colors.white38, fontSize: 15)),
             );
           }
