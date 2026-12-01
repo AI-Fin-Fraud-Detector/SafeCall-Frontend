@@ -133,6 +133,7 @@ class AuthProvider extends ChangeNotifier {
   }
 
   Future<void> logout() async {
+    await LanguageMode.clear();
     _token = null;
     _uuid = null;
     _name = null;

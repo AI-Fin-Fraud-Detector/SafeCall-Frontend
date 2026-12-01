@@ -6,8 +6,8 @@ import 'api_service.dart';
 
 /// The user's language mode: 'en' (default) or 'zh-TW'.
 ///
-/// The server is the source of truth (users.language_mode). The value is cached in
-/// SharedPreferences so the STT locale is right before the network answers.
+/// The server is the source of truth (users.language_mode). A local copy in
+/// SharedPreferences is used until the server answers, and is cleared on logout.
 class LanguageMode {
   LanguageMode._();
 
@@ -22,27 +22,36 @@ class LanguageMode {
   /// Speech-recognition locale for the current mode.
   static String get sttLocale => isZh ? 'zh_TW' : 'en_US';
 
-  /// Load the cached value, then refresh from the server (best effort).
+  /// Called after login or session restore: show the local copy, then take the server value.
   static Future<void> load() async {
     final prefs = await SharedPreferences.getInstance();
-    current.value = prefs.getString(_prefsKey) ?? en;
+    current.value = _normalize(prefs.getString(_prefsKey));
     try {
       final remote = await sl<ApiService>().getLanguageMode();
       await _apply(remote);
     } catch (_) {
-      // Offline or not logged in: keep the cached value.
+      // Offline or request failed: keep the local copy.
     }
   }
 
-  /// Switch mode on the server, then update the cache.
+  /// Switch mode on the server, then update the local copy.
   static Future<void> set(String mode) async {
     assert(mode == en || mode == zhTW);
     final saved = await sl<ApiService>().setLanguageMode(mode);
     await _apply(saved);
   }
 
+  /// Called on logout: forget the mode so the next login starts from the server value.
+  static Future<void> clear() async {
+    current.value = en;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(_prefsKey);
+  }
+
+  static String _normalize(String? mode) => mode == zhTW ? zhTW : en;
+
   static Future<void> _apply(String mode) async {
-    final normalized = mode == zhTW ? zhTW : en;
+    final normalized = _normalize(mode);
     current.value = normalized;
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_prefsKey, normalized);
