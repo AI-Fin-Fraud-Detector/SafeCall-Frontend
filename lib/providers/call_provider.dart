@@ -64,16 +64,20 @@ class CallDecision {
 /// FCM 逐字稿訊息（可 mutate，用於 update/delete）
 class _FcmMsg {
   final String id;
+  /// Display text (Chinese in zh-TW mode).
   String content;
+  /// English model-side text. Keyword rules (robot reactions) match on this.
+  String contentEn;
   final String role;
   final DateTime receivedAt;
 
   _FcmMsg({
     required this.id,
     required this.content,
+    String? contentEn,
     required this.role,
     required this.receivedAt,
-  });
+  }) : contentEn = contentEn ?? content;
 }
 
 class CallProvider extends ChangeNotifier {
@@ -211,10 +215,12 @@ class CallProvider extends ChangeNotifier {
         // Check if message already exists (avoid duplication)
         if (!_fcmMsgs.any((m) => m.id == id)) {
           final content = msg['content'] as String? ?? '';
+          final contentEn = msg['content_en'] as String? ?? content;
           final role = msg['role'] as String? ?? 'user';
           _fcmMsgs.add(_FcmMsg(
             id: id,
             content: content,
+            contentEn: contentEn,
             role: role,
             receivedAt: receivedAt,
           ));
@@ -222,7 +228,8 @@ class CallProvider extends ChangeNotifier {
           _fcmMsgs.sort((a, b) => a.receivedAt.compareTo(b.receivedAt));
           // 'user' 是來電者，也就是測試時扮演詐騙者的人
           if (role == 'user') {
-            RobotActionService.reactToCaller(content);
+            // Keyword rules are English: match the English text, not the Chinese display text.
+            RobotActionService.reactToCaller(contentEn);
           }
         }
         notifyListeners();
@@ -233,6 +240,7 @@ class CallProvider extends ChangeNotifier {
         final idx = _fcmMsgs.indexWhere((m) => m.id == id);
         if (idx >= 0) {
           _fcmMsgs[idx].content = msg['content'] as String? ?? _fcmMsgs[idx].content;
+          _fcmMsgs[idx].contentEn = msg['content_en'] as String? ?? _fcmMsgs[idx].contentEn;
           notifyListeners();
         }
 
@@ -438,6 +446,7 @@ class CallProvider extends ChangeNotifier {
           _fcmMsgs[existingIndex] = _FcmMsg(
             id: id,
             content: content,
+            contentEn: (msg['content_en'] as String?) ?? content,
             role: role,
             receivedAt: receivedAt,
           );
@@ -446,6 +455,7 @@ class CallProvider extends ChangeNotifier {
           _fcmMsgs.add(_FcmMsg(
             id: id,
             content: content,
+            contentEn: (msg['content_en'] as String?) ?? content,
             role: role,
             receivedAt: receivedAt,
           ));
