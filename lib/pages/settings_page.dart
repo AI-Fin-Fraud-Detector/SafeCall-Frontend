@@ -7,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../constants.dart';
 import '../services/line_service.dart';
+import '../services/language_mode.dart';
 
 class SettingsPage extends StatefulWidget {
   const SettingsPage({super.key});
@@ -21,6 +22,7 @@ class _SettingsPageState extends State<SettingsPage> {
   String? _error;
   bool _loadingLineStatus = true;
   bool _lineBound = false;
+  bool _savingLanguage = false;
 
   @override
     void initState() {
@@ -236,6 +238,50 @@ class _SettingsPageState extends State<SettingsPage> {
     );
   }
 
+  Future<void> _changeLanguage(String mode) async {
+    if (_savingLanguage || mode == LanguageMode.current.value) return;
+    setState(() => _savingLanguage = true);
+    try {
+      await LanguageMode.set(mode);
+      if (mounted) setState(() => _message = mode == LanguageMode.zhTW ? 'Switched to Chinese mode' : 'Switched to English');
+    } catch (e) {
+      if (mounted) setState(() => _error = 'Failed to set language: $e');
+    } finally {
+      if (mounted) setState(() => _savingLanguage = false);
+    }
+  }
+
+  Widget _buildLanguageSection() {
+    return ValueListenableBuilder<String>(
+      valueListenable: LanguageMode.current,
+      builder: (context, mode, _) => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Language',
+            style: GoogleFonts.itim(fontSize: 17, color: textColor),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            'Chinese mode: speak Chinese, hear Chinese voice and see Chinese conversations. Internal analysis still uses English.',
+            style: GoogleFonts.itim(fontSize: 13, color: textColor.withValues(alpha: 0.6)),
+          ),
+          const SizedBox(height: 12),
+          SegmentedButton<String>(
+            segments: const [
+              ButtonSegment(value: LanguageMode.en, label: Text('English')),
+              ButtonSegment(value: LanguageMode.zhTW, label: Text('Chinese (Traditional)')),
+            ],
+            selected: {mode},
+            onSelectionChanged: _savingLanguage
+                ? null
+                : (selection) => _changeLanguage(selection.first),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -289,6 +335,9 @@ class _SettingsPageState extends State<SettingsPage> {
                           ? _unbindLine
                           : _bindLine,
             ),
+
+            const SizedBox(height: 28),
+            _buildLanguageSection(),
 
             if (_message != null) ...[
               const SizedBox(height: 16),

@@ -236,6 +236,23 @@ class ApiService {
   }
 
   /// FCM token 註冊：登入後呼叫，讓後端可以發推播
+  /// zh-TW / en language mode stored on the server (users.language_mode).
+  Future<String> getLanguageMode() async {
+    final resp = await _dio.get('/api/auth/language');
+    if (resp.statusCode != 200) {
+      throw Exception('Failed to load language mode (${resp.statusCode})');
+    }
+    return (resp.data as Map)['language_mode'] as String? ?? 'en';
+  }
+
+  Future<String> setLanguageMode(String mode) async {
+    final resp = await _dio.put('/api/auth/language', data: {'language_mode': mode});
+    if (resp.statusCode != 200) {
+      throw Exception('Failed to set language mode (${resp.statusCode})');
+    }
+    return (resp.data as Map)['language_mode'] as String? ?? mode;
+  }
+
   Future<void> registerFcmToken(String fcmToken) async {
     DebugLogger.I.log('subscribe/kebbi → token=${fcmToken.substring(0, 20)}...');
     try {

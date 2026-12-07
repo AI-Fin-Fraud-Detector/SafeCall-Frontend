@@ -1,6 +1,7 @@
 import '/services/debug_logger.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'language_mode.dart';
 
 typedef STTResultCallback = void Function(String text, bool isFinal);
 typedef VoskProgressCallback = void Function(int percent);
@@ -142,7 +143,7 @@ class KebbiService {
   static Future<bool> isVoskModelReady() async {
     if (!_isAndroidNative) return false;
     try {
-      final result = await _ch.invokeMethod<bool>('checkVoskModel');
+      final result = await _ch.invokeMethod<bool>('checkVoskModel', {'lang': _voskLang});
       return result ?? false;
     } catch (_) {
       return false;
@@ -153,10 +154,13 @@ class KebbiService {
   /// Progress is reported via [setVoskProgressCallback]:
   ///   0–100 = download %, -1 = extracting.
   /// Throws on failure.
+  /// Vosk model language follows the user's language mode (en / zh-TW).
+  static String get _voskLang => LanguageMode.current.value;
+
   static Future<void> initVosk() async {
     if (!_isAndroidNative) return;
     try {
-      await _ch.invokeMethod<void>('initVosk');
+      await _ch.invokeMethod<void>('initVosk', {'lang': _voskLang});
     } on PlatformException catch (e) {
       DebugLogger.I.log('[Kebbi] initVosk error: ${e.code} ${e.message}');
       rethrow;
@@ -178,7 +182,7 @@ class KebbiService {
     }
 
     try {
-      await _ch.invokeMethod<void>('startVoskSTT');
+      await _ch.invokeMethod<void>('startVoskSTT', {'lang': _voskLang});
     } on PlatformException catch (e) {
       DebugLogger.I.log('[Kebbi] startVoskSTT error: ${e.code} ${e.message}');
       rethrow;

@@ -1,4 +1,5 @@
 import '/services/debug_logger.dart';
+import 'language_mode.dart';
 import 'package:flutter/foundation.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 import 'package:speech_to_text/speech_recognition_result.dart';
@@ -47,7 +48,7 @@ class WebSpeechService {
       },
       listenFor: const Duration(seconds: 30),
       pauseFor: const Duration(seconds: 3),
-      localeId: 'en_US',
+      localeId: LanguageMode.sttLocale,
       listenOptions: SpeechListenOptions(
         cancelOnError: true,
         partialResults: true,
